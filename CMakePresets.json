@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-prebuilt",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/tmp/builds/build",
+      "cacheVariables": {
+        "STEREO_USE_PREBUILT_GGML": "ON",
+        "STEREO_BUILD_CLI": "ON",
+        "STEREO_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "source-ggml",
+      "inherits": "windows-prebuilt",
+      "binaryDir": "${sourceDir}/tmp/builds/build-source",
+      "cacheVariables": {
+        "STEREO_USE_PREBUILT_GGML": "OFF",
+        "STEREO_GGML_CUDA": "OFF",
+        "STEREO_GGML_METAL": "OFF",
+        "STEREO_GGML_VULKAN": "OFF",
+        "STEREO_GGML_BLAS": "OFF",
+        "STEREO_GGML_WEBGPU": "OFF",
+        "STEREO_GGML_OPENVINO": "OFF",
+        "STEREO_GGML_OPENCL": "OFF"
+      }
+    },
+    {
+      "name": "linux-cpu",
+      "inherits": "source-ggml",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/tmp/builds/linux-cpu",
+      "cacheVariables": { "BUILD_SHARED_LIBS": "OFF" },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "cuda",
+      "inherits": "source-ggml",
+      "binaryDir": "${sourceDir}/tmp/builds/cuda",
+      "cacheVariables": {
+        "STEREO_GGML_CUDA": "ON",
+        "STEREO_TEST_DEVICE": "CUDA0",
+        "BUILD_SHARED_LIBS": "OFF"
+      }
+    },
+    {
+      "name": "linux-arm64",
+      "inherits": "source-ggml",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/tmp/builds/linux-arm64",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "toolchainFile": "${sourceDir}/cmake/linux-aarch64.cmake",
+      "cacheVariables": {
+        "GGML_NATIVE": "OFF",
+        "GGML_CPU_ARM_ARCH": "armv8-a",
+        "BUILD_SHARED_LIBS": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-prebuilt",
+      "configurePreset": "windows-prebuilt"
+    },
+    {
+      "name": "source-ggml",
+      "configurePreset": "source-ggml"
+    },
+    {
+      "name": "linux-cpu",
+      "configurePreset": "linux-cpu"
+    },
+    {
+      "name": "cuda",
+      "configurePreset": "cuda"
+    },
+    {
+      "name": "linux-arm64",
+      "configurePreset": "linux-arm64"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-prebuilt",
+      "configurePreset": "windows-prebuilt",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "source-ggml",
+      "configurePreset": "source-ggml",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-cpu",
+      "configurePreset": "linux-cpu",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "cuda",
+      "configurePreset": "cuda",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-arm64",
+      "configurePreset": "linux-arm64",
+      "environment": { "OMP_WAIT_POLICY": "PASSIVE", "GOMP_SPINCOUNT": "0" },
+      "execution": { "timeout": 2400 },
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
