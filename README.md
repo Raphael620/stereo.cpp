@@ -13,10 +13,79 @@ or PyTorch is needed to run a converted model.
 The existing DA3 paths remain available for compatible checkpoints. FFS has
 conversion and component tests. Neither is part of the DA2/LAS2 accuracy baseline.
 
-[Download CPU binaries](https://github.com/Raphael620/stereo.cpp/releases/latest)
-for Windows x64, Linux x64 and Linux ARM64. Download the model you need
-separately and save it in the working directory used by the examples.
-Use your own input images.
+## Quick Start
+
+### Run LAS2-S on a stereo pair
+
+1. Download and extract the [CPU CLI for Windows x64, Linux x64 or Linux ARM64](https://github.com/Raphael620/stereo.cpp/releases/tag/v0.1.0).
+2. Save [las2-s.gguf](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/las2-s.gguf) next to the executable.
+3. Add your **rectified** left and right images as `left.png` and `right.png`.
+   Use the same dimensions for both images. Width and height must each be a
+   multiple of 32 and at most 2048 pixels. For example, 512 × 320 works.
+
+Open a terminal in that directory. **LAS2-S needs no calibration parameters to
+estimate disparity.** Corresponding points must already lie on the same row.
+The CLI does not undistort, rectify or resize the pair.
+
+**Windows PowerShell**
+
+```powershell
+.\stereo-cli.exe stereo --model las2-s.gguf --left left.png --right right.png --threads 4 --pfm disp.pfm
+```
+
+**Linux**
+
+```sh
+./stereo-cli stereo --model las2-s.gguf --left left.png --right right.png --threads 4 --pfm disp.pfm
+```
+
+`disp.pfm` stores floating-point **disparity in pixels** at the input resolution.
+For each left-image pixel, `d = x_left - x_right`. Larger disparities generally
+indicate closer objects. LAS2-S has a maximum disparity of 192 pixels.
+
+### Optional metric depth and point cloud
+
+Use `--calib fx,fy,cx,cy,baseline_m` with the rectified camera intrinsics
+in pixels and the stereo baseline in metres. **Replace the example values
+below with your calibration at the input resolution.**
+
+**Windows PowerShell**
+
+```powershell
+.\stereo-cli.exe stereo --model las2-s.gguf `
+  --left left.png --right right.png --threads 4 --pfm disp.pfm `
+  --calib "500,500,255.5,159.5,0.06" --depth-pfm depth.pfm --ply cloud.ply
+```
+
+**Linux**
+
+```sh
+./stereo-cli stereo --model las2-s.gguf \
+  --left left.png --right right.png --threads 4 --pfm disp.pfm \
+  --calib "500,500,255.5,159.5,0.06" --depth-pfm depth.pfm --ply cloud.ply
+```
+
+The CLI uses calibration only after inference. It assumes the rectified
+left and right principal points have the same horizontal coordinate.
+`depth.pfm` stores optical-axis depth in metres (`Z = fx × baseline_m / d`).
+For example, a 500 px focal length, a 0.06 m baseline and a 15 px disparity
+give 2 m. `cloud.ply` contains XYZ points in the left camera frame, in metres.
+If you resize or crop the images, adjust the intrinsics accordingly.
+
+### Run DA2-S on a single image
+
+Download [da2-s.gguf](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/da2-s.gguf)
+into the same directory. DA2-S produces relative inverse depth from one image.
+
+```powershell
+.\stereo-cli.exe depth --model da2-s.gguf --input left.png --pfm relative.pfm
+```
+
+```sh
+./stereo-cli depth --model da2-s.gguf --input left.png --pfm relative.pfm
+```
+
+## Model downloads
 
 | Model | FP32 GGUF | Upstream checkpoint | License |
 | --- | --- | --- | --- |
