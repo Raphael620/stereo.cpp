@@ -14,9 +14,18 @@ The existing DA3 paths remain available for compatible checkpoints. FFS has
 conversion and component tests. Neither is part of the DA2/LAS2 accuracy baseline.
 
 [Download CPU binaries](https://github.com/Raphael620/stereo.cpp/releases/latest)
-for Windows x64, Linux x64 and Linux ARM64. Model weights and evaluation
-images are excluded. Use the [conversion scripts](scripts/README.md) with
-your own checkpoints.
+for Windows x64, Linux x64 and Linux ARM64. Download the model you need
+separately and save it in the working directory used by the examples.
+Use your own input images.
+
+| Model | FP32 GGUF | Upstream checkpoint | License |
+| --- | --- | --- | --- |
+| DA2-S | [da2-s.gguf](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/da2-s.gguf) (94.6 MiB) | [Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small) | Apache 2.0 |
+| LAS2-S | [las2-s.gguf](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/las2-s.gguf) (23.0 MiB) | [LiteAnyStereo V2 Small](https://huggingface.co/tomtomtommi/LiteAnyStereoV2) | MIT |
+
+See [model licenses and conversion details](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/MODEL-LICENSES.txt) and [SHA-256 checksums](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/SHA256SUMS.txt).
+
+To convert other compatible checkpoints, see the [conversion scripts](scripts/README.md).
 
 ## Build and run
 

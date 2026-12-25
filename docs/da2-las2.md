@@ -4,7 +4,12 @@
 
 ## 运行现成程序
 
-请先按下方说明构建并转换模型，或从 [Release](https://github.com/Raphael620/stereo.cpp/releases) 下载 CLI。模型权重和测试数据需自行准备。Linux 示例从项目父目录开始。
+从 [v0.1.0 Release](https://github.com/Raphael620/stereo.cpp/releases/tag/v0.1.0) 下载对应平台的 CLI，解压后按任务单独下载 FP32 模型。将模型放在运行命令的当前目录，或将 `--model` 改为实际路径。使用现成权重无需安装 Python 或 PyTorch。
+
+- 单目相对逆深度使用 [da2-s.gguf](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/da2-s.gguf)（94.6 MiB，Apache 2.0）。
+- 双目视差使用 [las2-s.gguf](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/las2-s.gguf)（23.0 MiB，MIT）。
+
+参见[模型许可与转换说明](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/MODEL-LICENSES.txt)和 [SHA-256 校验值](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/SHA256SUMS.txt)。请自行准备输入图像。下方 Linux 示例从项目父目录开始，使用预编译程序时将 `cli` 设为解压后的可执行文件路径。
 
 ```bash
 cd stereo.cpp

@@ -13,3 +13,18 @@ The native LAS2-S port and its conversion and reference tools follow
 LiteAnyStereo, Copyright (c) 2025 Junpeng Jing. The upstream MIT license is
 included in [docs/LICENSE-LiteAnyStereo.txt](docs/LICENSE-LiteAnyStereo.txt).
 Check the terms of each model checkpoint and evaluation dataset separately.
+
+## Optional v0.1.0 model downloads
+
+The [release](https://github.com/Raphael620/stereo.cpp/releases/tag/v0.1.0)
+provides separate FP32 conversions by the stereo.cpp contributors.
+
+- [Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small)
+  uses [Apache 2.0](docs/LICENSE-DA2-S.txt). The conversion maps the original
+  ViT-S relative depth tensors and metadata to the stereo.cpp GGUF schema.
+- [LiteAnyStereo V2 Small](https://huggingface.co/tomtomtommi/LiteAnyStereoV2)
+  uses [MIT](docs/LICENSE-LiteAnyStereo.txt). The conversion folds evaluation
+  BatchNorm into convolutions before writing GGUF.
+
+The release includes both licenses and original checkpoint hashes in
+[MODEL-LICENSES.txt](https://github.com/Raphael620/stereo.cpp/releases/download/v0.1.0/MODEL-LICENSES.txt).
